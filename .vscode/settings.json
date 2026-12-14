@@ -1,0 +1,6 @@
+{
+  // PowerShell scripts are blocked on this PC, so use Command Prompt for npm commands.
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  // "Go Live" serves the built site (run "npm run watch" or "npm run build" first).
+  "liveServer.settings.root": "/dist"
+}
