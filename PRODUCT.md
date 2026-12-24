@@ -28,8 +28,12 @@ React and Vite, hosted on Cloudflare Pages. The quote form posts to a Cloudflare
 ## Capabilities and Constraints
 
 - Introductory prices: Essential Website $199, Professional Website $349, Website Care $25/month (optional). Custom projects are quoted.
-- Quoted separately: domains, paid third-party services, advanced functionality and additional revisions.
-- No mandatory subscriptions. The client owns the delivered website.
+- Quoted separately: paid third-party services, advanced functionality and additional revisions.
+- No mandatory subscriptions.
+- Payment: 50% before starting, 50% on approval and before the site goes live.
+- Delivery date: agreed in writing with each quote; no fixed times are advertised.
+- Hosting and domain: the client chooses and pays for them, in accounts under the client's name. Sebastián publishes the site there.
+- After final payment the client receives the website code and files.
 - Every string exists in English and Spanish, and every component works in dark and light mode.
 - Free services only. No secrets in the client code or the repository.
 - Deploys go to the existing Cloudflare Pages project `sae-portfolio` (https://sae-portfolio.pages.dev). Never create another project for this site.
