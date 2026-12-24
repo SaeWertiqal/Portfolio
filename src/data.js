@@ -10,6 +10,11 @@ export const MUSIC_URL = 'https://youtu.be/5sV1a6Aiuag';
 // Leave empty to hide the resume link.
 export const RESUME_URL = './Sebastian-Farias-Resume.pdf';
 
+// Cloudflare Turnstile site key (public by design; the secret key lives only in Cloudflare).
+// `npm run dev` uses Cloudflare's always-passes test key.
+export const TURNSTILE_SITE_KEY =
+  import.meta.env.VITE_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAG_cxUxV1qX4-NZb');
+
 export const CONTACT = {
   whatsapp: 'https://wa.me/16786290119',
   gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=saework11@gmail.com',
@@ -155,6 +160,7 @@ export const CONTENT = {
       sendWhatsapp: 'Continue in WhatsApp',
       status: {
         sent: 'Your request was sent. I will reply to the email you gave me.',
+        unchecked: 'Your request was not sent. The spam check has not finished. If you see a box above the buttons, tick it. Then send again, use WhatsApp or write to',
         failed: 'Your request was not sent. Your answers are still here. Try again, use WhatsApp or write to',
         whatsapp: 'Your request is not sent yet. Press send in WhatsApp. If it did not open, use the other button or write to',
       },
@@ -395,6 +401,7 @@ export const CONTENT = {
       sendWhatsapp: 'Continuar en WhatsApp',
       status: {
         sent: 'Tu solicitud fue enviada. Te responderé al correo que escribiste.',
+        unchecked: 'Tu solicitud no se envió. La verificación contra spam no ha terminado. Si ves una casilla encima de los botones, márcala. Luego envíala otra vez, usa WhatsApp o escribe a',
         failed: 'Tu solicitud no se envió. Tus respuestas siguen aquí. Inténtalo otra vez, usa WhatsApp o escribe a',
         whatsapp: 'Tu solicitud aún no se ha enviado. Presiona enviar en WhatsApp. Si no se abrió, usa el otro botón o escribe a',
       },
