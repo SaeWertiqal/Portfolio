@@ -8,6 +8,7 @@
     "build": "vite build",
     "watch": "vite build --watch",
     "preview": "vite preview",
+    "test": "node --test",
     "deploy": "vite build && wrangler pages deploy dist --project-name sae-portfolio --branch main"
   },
   "dependencies": {

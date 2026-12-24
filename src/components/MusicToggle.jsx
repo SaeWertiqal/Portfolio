@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { MusicIcon } from './Icons.jsx';
 
 function getYouTubeId(url) {
@@ -26,10 +26,6 @@ export default function MusicToggle({ url, labels }) {
   const host = useRef(null);
   const player = useRef(null);
   const [status, setStatus] = useState('idle'); // idle | loading | playing | paused | error
-
-  useEffect(() => {
-    if (id) loadYouTubeApi(); // load early so the first click starts quickly
-  }, [id]);
 
   if (!id) return null;
   const playing = status === 'playing';
@@ -75,6 +71,8 @@ export default function MusicToggle({ url, labels }) {
       <button
         className={`icon-btn${playing ? ' is-playing' : ''}${status === 'loading' ? ' is-loading' : ''}`}
         onClick={toggle}
+        onPointerEnter={loadYouTubeApi} // fetched only on interest, so other visitors skip YouTube's script
+        onFocus={loadYouTubeApi}
         aria-pressed={playing}
         aria-label={label}
         title={label}
