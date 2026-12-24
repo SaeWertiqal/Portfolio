@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: POST /api/quote emails a quote request through Resend.
-// Needs the RESEND_API_KEY secret (see README). The key never reaches the browser.
+// Needs the RESEND_API_KEY and TURNSTILE_SECRET_KEY secrets (see README). They never reach the browser.
 import { FIELDS, validateQuote, quoteMessage } from '../../src/quote.js';
 
 // Resend's shared sender only delivers to the address that owns the Resend account,
@@ -15,7 +15,28 @@ const TEXT = {
 
 const reply = (status, ok) => Response.json({ ok }, { status });
 
-// shortcut: spam is limited only by the hidden field, the origin check and Resend's daily cap; add Cloudflare Turnstile if bots get through.
+// Asks Cloudflare whether the visitor passed the bot check on this site.
+// Cloudflare refuses tokens that are older than 5 minutes or already used.
+async function isHuman(token, secret, ip, hostname) {
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret, response: token, remoteip: ip }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  const result = await res.json();
+  if (result.success !== true) {
+    console.warn('Turnstile refused the request', result['error-codes']);
+    return false;
+  }
+  // Cloudflare's test keys always answer "example.com", so only local testing skips this.
+  if (result.hostname !== hostname && hostname !== 'localhost') {
+    console.warn('Turnstile token came from another hostname', result.hostname);
+    return false;
+  }
+  return true;
+}
+
 export async function onRequestPost({ request, env }) {
   if (request.headers.get('Origin') !== new URL(request.url).origin) return reply(403, false);
 
@@ -34,9 +55,18 @@ export async function onRequestPost({ request, env }) {
   );
   if (Object.keys(validateQuote(values)).length) return reply(400, false);
 
-  if (!env.RESEND_API_KEY) {
-    console.error('RESEND_API_KEY is not set');
+  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY) {
+    console.error('RESEND_API_KEY or TURNSTILE_SECRET_KEY is not set');
     return reply(503, false);
+  }
+
+  if (typeof data.turnstile !== 'string' || !data.turnstile || data.turnstile.length > 2048) return reply(403, false);
+  try {
+    const ip = request.headers.get('CF-Connecting-IP') ?? undefined;
+    if (!(await isHuman(data.turnstile, env.TURNSTILE_SECRET_KEY, ip, new URL(request.url).hostname))) return reply(403, false);
+  } catch (error) {
+    console.error('Could not reach Turnstile', error);
+    return reply(502, false);
   }
 
   try {

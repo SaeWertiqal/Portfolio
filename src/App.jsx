@@ -70,7 +70,7 @@ export default function App() {
           <About t={t.about} />
           <Skills t={t.skills} />
           <Experience t={t.experience} />
-          <QuoteForm t={t.quote} lang={lang} service={service} onService={setService} />
+          <QuoteForm t={t.quote} lang={lang} theme={theme} service={service} onService={setService} />
           <Contact t={t.contact} />
         </main>
         <footer className="footer container">

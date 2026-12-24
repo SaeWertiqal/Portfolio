@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Turnstile from './Turnstile.jsx';
 import { SectionHead } from './Sections.jsx';
 import { MailIcon, WhatsAppIcon } from './Icons.jsx';
 import { CONTACT } from '../data.js';
@@ -29,9 +30,12 @@ function Field({ name, t, error, optional, as: Tag = 'input', className = '', ch
 }
 
 // Posts to functions/api/quote.js. "sent" is shown only after that function confirms the email.
-export default function QuoteForm({ t, lang, service, onService }) {
+export default function QuoteForm({ t, lang, theme, service, onService }) {
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState(null); // null | 'sending' | 'sent' | 'failed' | 'whatsapp'
+  const [status, setStatus] = useState(null); // null | 'sending' | 'sent' | 'unchecked' | 'failed' | 'whatsapp'
+  const [started, setStarted] = useState(false); // the spam check loads when someone starts the form
+  const [token, setToken] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -55,12 +59,18 @@ export default function QuoteForm({ t, lang, service, onService }) {
       return;
     }
 
+    if (!token) {
+      setStatus('unchecked');
+      if (!window.turnstile) setAttempt((n) => n + 1); // the script failed to load, so try it again
+      return;
+    }
+
     setStatus('sending');
     try {
       const res = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, lang, company_fax: data.company_fax }),
+        body: JSON.stringify({ ...values, lang, company_fax: data.company_fax, turnstile: token }),
       });
       if (!res.ok || (await res.json()).ok !== true) throw new Error('not accepted');
       form.reset();
@@ -69,6 +79,7 @@ export default function QuoteForm({ t, lang, service, onService }) {
     } catch {
       setStatus('failed');
     }
+    setAttempt((n) => n + 1); // the token is used up, so get a new one
   };
 
   const clearError = (name) => setErrors(({ [name]: _, ...others }) => others);
@@ -80,7 +91,7 @@ export default function QuoteForm({ t, lang, service, onService }) {
         <SectionHead title={t.title} />
         <p className="lead">{t.text}</p>
       </div>
-      <form className="quote__form" noValidate onSubmit={onSubmit} onChange={(e) => clearError(e.target.name)}>
+      <form className="quote__form" noValidate onFocus={() => setStarted(true)} onSubmit={onSubmit} onChange={(e) => clearError(e.target.name)}>
         <Field {...field('name')} autoComplete="name" />
         <Field {...field('business')} autoComplete="organization" />
         <Field {...field('email')} type="email" autoComplete="email" />
@@ -94,6 +105,7 @@ export default function QuoteForm({ t, lang, service, onService }) {
         {/* Hidden from people; bots that fill it in are rejected by the function. */}
         <input className="quote__trap" name="company_fax" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div className="field--wide quote__send">
+          {started && <Turnstile key={attempt} lang={lang} theme={theme} onToken={setToken} />}
           <div className="btn-row">
             <button className="btn btn--primary" type="submit" aria-disabled={status === 'sending'}>
               <MailIcon /> {status === 'sending' ? t.sending : t.send}
@@ -103,7 +115,7 @@ export default function QuoteForm({ t, lang, service, onService }) {
           <p className="hint">{t.how}</p>
           <p className="quote__status" role="status">
             {t.status[status]}
-            {['failed', 'whatsapp'].includes(status) && <> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</>}
+            {['unchecked', 'failed', 'whatsapp'].includes(status) && <> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</>}
           </p>
         </div>
       </form>

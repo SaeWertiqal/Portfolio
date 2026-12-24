@@ -24,8 +24,10 @@ The form posts to `functions/api/quote.js`, a Cloudflare Pages Function that ema
 1. Create a Resend account with the address in `TO` at the top of that file. Without a verified domain, Resend only delivers to the account's own address.
 2. Create an API key with "Sending access" only.
 3. Store it as a secret: `npx wrangler pages secret put RESEND_API_KEY --project-name sae-portfolio`
-4. Deploy, then send yourself a test request.
+4. The Turnstile widget (Managed mode) covers `sae-portfolio.pages.dev`. Its public site key is `TURNSTILE_SITE_KEY` in `src/data.js`. For a custom domain, add the hostname to the widget in the Cloudflare dashboard.
+5. Store the widget's secret key: `npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name sae-portfolio`
+6. Deploy, then send yourself a test request.
 
-Until the key is set, the form says the request was not sent and offers WhatsApp and email.
+Until both secrets are set, the form says the request was not sent and offers WhatsApp and email.
 
-To test locally, put `RESEND_API_KEY=...` in `.dev.vars` (ignored by git) and run `npm run build` then `npx wrangler pages dev dist`. `npm run dev` does not run the function.
+To test locally, put `RESEND_API_KEY=...` and Cloudflare's test secret `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` in `.dev.vars` (ignored by git). Build with `VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA`, then run `npx wrangler pages dev dist`. `npm run dev` does not run the function.
