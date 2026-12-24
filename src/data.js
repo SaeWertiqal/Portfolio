@@ -1,93 +1,227 @@
 // All site content lives here so it can be edited in one place.
+import cfScreenshot from './assets/cf-clean-and-shine.webp';
+import ondaScreenshot from './assets/onda-music.webp';
 
 // Background music: paste a YouTube link (watch?v=..., youtu.be/..., shorts/...).
 // Leave empty to hide the music button.
 export const MUSIC_URL = 'https://youtu.be/5sV1a6Aiuag';
+
+// Resume: put the PDF in public/ and write its name here, e.g. './resume.pdf'.
+// Leave empty to hide the resume link.
+export const RESUME_URL = './Sebastian-Farias-Resume.pdf';
 
 export const CONTACT = {
   whatsapp: 'https://wa.me/16786290119',
   gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=saework11@gmail.com',
   phoneLabel: '+1 678 629 0119',
   email: 'saework11@gmail.com',
+  github: 'https://github.com/SaeWertiqal',
 };
 
-export const NAME = 'Sebastian Farias';
-export const FULL_NAME = 'Sebastian Eduardo Farias Villamizar';
+export const NAME = 'Sebastián Farias';
+const ONDA_RELEASES = 'https://github.com/SaeWertiqal/onda-downloads/releases';
 const CF_SITE = 'https://cfcleanshine.pages.dev/';
-const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'contact'];
+const SECTION_IDS = ['services', 'projects', 'about', 'skills', 'experience', 'contact'];
 
 const navLinks = (labels) => SECTION_IDS.map((id, i) => ({ href: `#${id}`, label: labels[i] }));
 
 export const CONTENT = {
   en: {
+    meta: {
+      title: 'Sebastián Farias | Websites for small businesses in Georgia',
+      description: 'Independent bilingual web developer in Georgia, USA. Custom, mobile-friendly websites for small businesses, with prices listed up front.',
+    },
     nav: {
-      links: navLinks(['About', 'Skills', 'Projects', 'Experience', 'Contact']),
+      links: navLinks(['Services', 'Projects', 'About', 'Skills', 'Experience', 'Contact']),
       toLight: 'Switch to light mode',
       toDark: 'Switch to dark mode',
       menu: 'Toggle menu',
       lang: 'Cambiar a español',
+      motionPause: 'Pause background motion',
+      motionPlay: 'Resume background motion',
       musicPlay: 'Play background music',
       musicPause: 'Pause background music',
-      musicError: "Couldn't load the music right now — try again later.",
+      musicError: "Couldn't load the music right now. Try again later.",
     },
     hero: {
-      greeting: "Hey, how's it going? I'm",
-      role: 'I build websites, design interfaces & make games',
+      role: 'Independent web developer in Georgia, USA',
+      headline: 'Modern websites for growing businesses.',
       intro:
-        "I make clean, responsive websites, script games in Lua, and model 3D stuff in Blender. Fair warning: I'm a bit of a perfectionist — I'll happily spend an extra hour getting the little details just right.",
-      ctaWork: "See what I've made",
-      ctaTalk: 'Say hi',
+        'I design and build custom sites for small businesses, in English and Spanish, with prices listed up front. I also built Onda, a free music player for Windows.',
+      ctaQuote: 'Get a Free Quote',
+      ctaWork: 'View My Work',
+      hiring: 'Hiring? I am looking for an internship or part-time role in web development or IT support.',
+      experience: 'Education and experience',
+      skills: 'Skills',
+      resume: 'Resume',
+      scroll: 'Go to services and pricing',
+    },
+    services: {
+      title: 'Services & Pricing',
+      intro: 'Introductory prices for small businesses. Every site is designed for your business, works well on phones, and you talk directly with me from start to finish.',
+      items: [
+        {
+          id: 'essential',
+          name: 'Essential Website',
+          price: '$199',
+          summary: 'What customers need to find you and contact you, on one page.',
+          features: [
+            'Custom single-page website',
+            'Mobile-responsive design',
+            'Business information and services',
+            'Contact and social media links',
+            'Basic on-page SEO',
+            'One revision round',
+          ],
+          cta: 'Choose Essential',
+        },
+        {
+          id: 'professional',
+          name: 'Professional Website',
+          price: '$349',
+          summary: 'More room to show your work and explain what you do.',
+          features: [
+            'Everything included in Essential',
+            'Up to five pages',
+            'Contact form',
+            'Project or service gallery',
+            'Google Maps integration',
+            'Two revision rounds',
+          ],
+          cta: 'Choose Professional',
+        },
+        {
+          id: 'care',
+          name: 'Website Care',
+          price: '$25',
+          period: '/month',
+          summary: 'Help after launch, only if you want it.',
+          features: [
+            'Optional maintenance',
+            'Up to 30 minutes of monthly content updates',
+            'Website functionality checks',
+            'Basic technical support',
+          ],
+          cta: 'Choose Website Care',
+        },
+      ],
+      notes: [
+        { term: 'Quoted separately', detail: 'Domains, paid third-party services, advanced functionality and additional revisions. You see the cost before you agree to it.' },
+        { term: 'No required subscription', detail: 'Website Care is optional. Both website packages are one-time prices.' },
+        { term: 'The website is yours', detail: 'You own the finished site once it is delivered.' },
+        { term: 'Need something else?', detail: 'Describe it in the quote form and I will price it as a custom project.', link: 'Request a custom project' },
+      ],
+    },
+    quote: {
+      title: 'Get a free quote',
+      text: 'Tell me about your business and what you need. I will reply personally, in English or Spanish, with a price and any questions.',
+      labels: {
+        name: 'Full name',
+        business: 'Business name',
+        email: 'Email',
+        phone: 'Phone number',
+        website: 'Existing website',
+        service: 'Service of interest',
+        description: 'Project description',
+      },
+      optional: '(optional)',
+      choose: 'Choose a service',
+      services: {
+        essential: 'Essential Website',
+        professional: 'Professional Website',
+        care: 'Website Care',
+        custom: 'Custom Project',
+      },
+      descriptionHint: 'What does your business do, and what should the website help with?',
+      required: {
+        name: 'Enter your full name.',
+        business: 'Enter your business name.',
+        email: 'Enter your email so I can reply.',
+        service: 'Choose a service.',
+        description: 'Describe your project in a sentence or two.',
+      },
+      invalid: {
+        email: 'Enter a complete email, like name@example.com.',
+        phone: 'Enter a phone number with 7 to 15 digits, or leave it empty.',
+        website: 'Enter a web address like mybusiness.com, or leave it empty.',
+        service: 'Choose a service.',
+      },
+      subject: 'Quote request',
+      how: 'Prefer WhatsApp? It opens with your message already written, and you press send there.',
+      send: 'Send request',
+      sending: 'Sending…',
+      sendWhatsapp: 'Continue in WhatsApp',
+      status: {
+        sent: 'Your request was sent. I will reply to the email you gave me.',
+        failed: 'Your request was not sent. Your answers are still here. Try again, use WhatsApp or write to',
+        whatsapp: 'Your request is not sent yet. Press send in WhatsApp. If it did not open, use the other button or write to',
+      },
     },
     about: {
-      eyebrow: 'About me',
       title: 'A little about me',
       paragraphs: [
-        "I'm Sebastian, a bilingual (English & Spanish) developer from Marietta, Georgia. I love taking an idea and turning it into something real that actually works — from building my family's cleaning business website from scratch to the game I'm making in Roblox Studio.",
+        "I'm Sebastián, a bilingual (English & Spanish) developer from Marietta, Georgia. I love taking an idea and turning it into something real that actually works, from building my family's cleaning business website from scratch to Onda, a music player for Windows, and the game I'm making in Roblox Studio.",
+        "In January 2027 I start an Associate of Applied Science in Computer Programming at Chattahoochee Technical College.",
         "Before diving into code, I worked hotel front desks and call centers, so talking with people and staying organized under pressure comes naturally. I keep things friendly and easygoing, but I take the work seriously.",
       ],
       stats: [
         { value: '3', label: 'Languages I speak' },
         { value: '2018', label: 'Building PCs since' },
-        { value: '2', label: "Projects I'm proud of" },
       ],
     },
     skills: {
-      eyebrow: 'Skills',
-      title: "Stuff I'm good at",
-      hint: 'Hover over a skill to see more (or just tap it on your phone).',
+      title: 'Skills and tools',
+      hint: 'Hover over a skill or select it to see more.',
       groups: [
         {
           title: 'Tech',
           skills: [
             { name: 'Web Development', detail: 'Responsive websites built from scratch that look great on any screen.' },
             { name: 'HTML / CSS', detail: 'Clean markup, modern layouts, and smooth animations like the ones on this page.' },
-            { name: 'JavaScript', detail: 'Making pages interactive — and tracking down bugs until they give up.' },
-            { name: 'React', detail: 'Component-based sites that are fast and easy to grow. This one included!' },
+            { name: 'JavaScript', detail: 'Making pages interactive, and tracking down bugs until they give up.' },
+            { name: 'React', detail: 'Used for this website and, with TypeScript, for the Onda music player.' },
             { name: 'Lua', detail: 'Gameplay systems and scripting for my game in Roblox Studio.' },
             { name: 'Java', detail: 'Object-oriented programming and the logic behind the scenes.' },
-            { name: 'UI Design', detail: "A perfectionist's eye for detail plus a creative streak — interfaces that just feel right." },
+            { name: 'UI Design', detail: "A perfectionist's eye for detail plus a creative streak, for interfaces that just feel right." },
             { name: '3D Modeling · Blender', detail: 'Models and assets for games and visual projects.' },
-            { name: 'Artificial Intelligence', detail: 'Advanced knowledge of AI tools and workflows to build faster and smarter.' },
+            { name: 'AI coding tools', detail: 'I used them to build Onda, then tested the betas, documented bugs and decided what to fix.' },
           ],
         },
         {
           title: 'Everything else',
           skills: [
+            { name: 'PC hardware and Windows support', detail: 'Building and upgrading desktops, installing Windows and drivers, BIOS settings and troubleshooting.' },
             { name: 'Excel Spreadsheets', detail: 'PivotTables, charts, and turning messy data into something clear.' },
-            { name: 'Microsoft Word', detail: 'Neat, professional documents and formatting.' },
             { name: 'Analytical Thinking', detail: 'Breaking big problems into small ones and finding the simplest fix.' },
-            { name: 'Bilingual', detail: 'Native Spanish, fluent English — and some Portuguese too.' },
-            { name: 'Professional & Serious', detail: 'Easygoing to work with, but always reliable and committed to quality.' },
+            { name: 'Bilingual', detail: 'Native Spanish, fluent English, and some Portuguese too.' },
           ],
         },
       ],
     },
     projects: {
-      eyebrow: 'Projects',
-      title: "Things I've been working on",
+      title: 'Projects',
       visit: 'Visit the site',
+      releases: 'Releases on GitHub',
+      groups: { commercial: 'Business websites', personal: 'Personal projects' },
       items: [
         {
+          type: 'personal',
+          title: 'Onda Music',
+          image: { src: ondaScreenshot, width: 1280, height: 700, alt: 'Onda Music playing a song, with its visualizer, playlists and library' },
+          status: 'Free beta',
+          url: 'https://onda-music-9r6.pages.dev/en/',
+          releases: ONDA_RELEASES,
+          description:
+            'A free music player for Windows that works offline, with no account. I built it with AI coding tools, tested each beta and used tester feedback to decide what to fix.',
+          highlights: [
+            'Playlists, six visualizers, separate speed and pitch controls',
+            'Fixed duplicate imports and libraries that went missing after a restart',
+            'Public beta releases on GitHub and a bilingual website',
+          ],
+          tags: ['React', 'TypeScript', 'Tauri', 'AI coding tools'],
+        },
+        {
+          type: 'personal',
           title: 'My Roblox Game',
           status: 'Still in the works',
           description:
@@ -96,14 +230,17 @@ export const CONTENT = {
           tags: ['Roblox Studio', 'Lua', 'Blender', 'Java'],
         },
         {
+          // Business projects need a screenshot (src/assets) and a url to the live site.
+          type: 'commercial',
           title: 'CF Clean and Shine',
+          image: { src: cfScreenshot, width: 1280, height: 665, alt: 'Home page of the CF Clean and Shine website' },
           status: 'Live',
           url: CF_SITE,
           description:
-            "My family's residential cleaning business. I built the website from the ground up and take care of everything online — accounts, the Google listing, and social media.",
+            "My family's residential cleaning business. I built the website from the ground up and take care of everything online: accounts, the Google listing, and social media.",
           highlights: [
             'Designed and built the website from scratch',
-            'Keep the Google Business Profile up to date — hours, services, contact info',
+            'Keep the Google Business Profile up to date: hours, services, contact info',
             'Create social media posts to bring in new clients',
           ],
           tags: ['Web Development', 'HTML / CSS', 'JavaScript', 'Digital Marketing'],
@@ -111,92 +248,218 @@ export const CONTENT = {
       ],
     },
     experience: {
-      eyebrow: 'Experience',
-      title: "Where I've been",
+      title: 'Education and experience',
       items: [
-        { role: 'Front Desk Receptionist', place: 'Hotel', time: '6 months', detail: 'Check-ins, reservations, scheduling, and helping guests in English and Spanish.' },
-        { role: 'Call Center Representative', place: 'Customer Service', time: '6 months', detail: 'Lots of calls, lots of happy customers — bilingual phone support and careful record-keeping.' },
+        { role: 'Associate of Applied Science in Computer Programming', place: 'Chattahoochee Technical College', time: 'Starts January 2027, graduation expected 2029', detail: 'Incoming student.' },
         { role: 'Building & Fixing PCs', place: 'Personal', time: '2018 – Present', detail: 'Custom AMD AM4/AM5 builds, upgrades, BIOS tweaks, and troubleshooting.' },
+        { role: 'Front Desk Receptionist', place: 'Hotel', time: '6 months', detail: 'Check-ins, reservations, scheduling, and helping guests in English and Spanish.' },
+        { role: 'Call Center Representative', place: 'Customer Service', time: '6 months', detail: 'Lots of calls, lots of happy customers: bilingual phone support and careful record-keeping.' },
         { role: 'Server', place: 'Customer Service', time: '', detail: 'Friendly service and teamwork in a busy, fast-paced place.' },
       ],
     },
     contact: {
-      eyebrow: 'Contact',
-      title: 'How are things on your end?',
-      text: "Got a project, a job, or just want to chat? Send me a message on WhatsApp or drop me an email — I usually reply pretty quickly, in English or Spanish.",
+      title: 'Hiring, or just want to talk?',
+      text: "Send me a message on WhatsApp or drop me an email. I usually reply pretty quickly, in English or Spanish.",
     },
     footer: { thanks: 'Thanks for stopping by!', top: 'Back to top' },
   },
 
   es: {
+    meta: {
+      title: 'Sebastián Farias | Sitios web para pequeños negocios en Georgia',
+      description: 'Desarrollador web bilingüe e independiente en Georgia, EE. UU. Sitios web a medida para pequeños negocios, adaptados al celular y con precios a la vista.',
+    },
     nav: {
-      links: navLinks(['Sobre mí', 'Habilidades', 'Proyectos', 'Experiencia', 'Contacto']),
+      links: navLinks(['Servicios', 'Proyectos', 'Sobre mí', 'Habilidades', 'Experiencia', 'Contacto']),
       toLight: 'Cambiar a modo claro',
       toDark: 'Cambiar a modo oscuro',
       menu: 'Abrir o cerrar el menú',
       lang: 'Switch to English',
+      motionPause: 'Pausar el movimiento del fondo',
+      motionPlay: 'Reanudar el movimiento del fondo',
       musicPlay: 'Reproducir música de fondo',
       musicPause: 'Pausar música de fondo',
-      musicError: 'No se pudo cargar la música ahora mismo — inténtalo más tarde.',
+      musicError: 'No se pudo cargar la música ahora mismo. Inténtalo más tarde.',
     },
     hero: {
-      greeting: '¡Hola! ¿Qué tal? Soy',
-      role: 'Creo sitios web, diseño interfaces y hago videojuegos',
+      role: 'Desarrollador web independiente en Georgia, EE. UU.',
+      headline: 'Sitios web modernos para negocios en crecimiento.',
       intro:
-        'Hago sitios web limpios y adaptables, programo juegos en Lua y modelo en 3D con Blender. Te aviso: soy un poco perfeccionista — no me molesta pasar una hora extra puliendo los pequeños detalles.',
-      ctaWork: 'Mira lo que he hecho',
-      ctaTalk: 'Salúdame',
+        'Diseño y desarrollo sitios a medida para pequeños negocios, en español e inglés y con precios a la vista. También creé Onda, un reproductor de música gratis para Windows.',
+      ctaQuote: 'Cotización gratis',
+      ctaWork: 'Ver mi trabajo',
+      hiring: '¿Estás contratando? Busco una pasantía o un puesto de medio tiempo en desarrollo web o soporte técnico.',
+      experience: 'Formación y experiencia',
+      skills: 'Habilidades',
+      resume: 'Currículum',
+      scroll: 'Ir a servicios y precios',
+    },
+    services: {
+      title: 'Servicios y precios',
+      intro: 'Precios de introducción para pequeños negocios. Cada sitio se diseña para tu negocio, funciona bien en el celular y hablas directamente conmigo de principio a fin.',
+      items: [
+        {
+          id: 'essential',
+          name: 'Sitio web Esencial',
+          price: '$199',
+          summary: 'Lo que tus clientes necesitan para encontrarte y contactarte.',
+          features: [
+            'Sitio web de una página, a medida',
+            'Diseño adaptado al celular',
+            'Información y servicios del negocio',
+            'Enlaces de contacto y redes sociales',
+            'SEO básico en la página',
+            'Una ronda de cambios',
+          ],
+          cta: 'Elegir Esencial',
+        },
+        {
+          id: 'professional',
+          name: 'Sitio web Profesional',
+          price: '$349',
+          summary: 'Más espacio para mostrar tu trabajo y explicar lo que haces.',
+          features: [
+            'Todo lo incluido en Esencial',
+            'Hasta cinco páginas',
+            'Formulario de contacto',
+            'Galería de proyectos o servicios',
+            'Integración con Google Maps',
+            'Dos rondas de cambios',
+          ],
+          cta: 'Elegir Profesional',
+        },
+        {
+          id: 'care',
+          name: 'Mantenimiento web',
+          price: '$25',
+          period: '/mes',
+          summary: 'Ayuda después del lanzamiento, solo si la quieres.',
+          features: [
+            'Mantenimiento opcional',
+            'Hasta 30 minutos de cambios de contenido al mes',
+            'Revisión del funcionamiento del sitio',
+            'Soporte técnico básico',
+          ],
+          cta: 'Elegir Mantenimiento',
+        },
+      ],
+      notes: [
+        { term: 'Se cotiza aparte', detail: 'Dominios, servicios de pago de terceros, funciones avanzadas y cambios adicionales. Ves el costo antes de aceptarlo.' },
+        { term: 'Sin suscripción obligatoria', detail: 'El mantenimiento es opcional. Los dos paquetes de sitio web son de pago único.' },
+        { term: 'El sitio es tuyo', detail: 'El sitio terminado te pertenece una vez entregado.' },
+        { term: '¿Necesitas otra cosa?', detail: 'Descríbela en el formulario y te doy un precio como proyecto a medida.', link: 'Pedir un proyecto a medida' },
+      ],
+    },
+    quote: {
+      title: 'Pide una cotización gratis',
+      text: 'Cuéntame sobre tu negocio y lo que necesitas. Te respondo personalmente, en español o en inglés, con un precio y las preguntas que tenga.',
+      labels: {
+        name: 'Nombre completo',
+        business: 'Nombre del negocio',
+        email: 'Correo electrónico',
+        phone: 'Teléfono',
+        website: 'Sitio web actual',
+        service: 'Servicio de interés',
+        description: 'Descripción del proyecto',
+      },
+      optional: '(opcional)',
+      choose: 'Elige un servicio',
+      services: {
+        essential: 'Sitio web Esencial',
+        professional: 'Sitio web Profesional',
+        care: 'Mantenimiento web',
+        custom: 'Proyecto a medida',
+      },
+      descriptionHint: '¿A qué se dedica tu negocio y en qué debería ayudar el sitio web?',
+      required: {
+        name: 'Escribe tu nombre completo.',
+        business: 'Escribe el nombre de tu negocio.',
+        email: 'Escribe tu correo para poder responderte.',
+        service: 'Elige un servicio.',
+        description: 'Describe tu proyecto en una o dos frases.',
+      },
+      invalid: {
+        email: 'Escribe un correo completo, como nombre@ejemplo.com.',
+        phone: 'Escribe un teléfono de 7 a 15 dígitos o deja el campo vacío.',
+        website: 'Escribe una dirección como minegocio.com o deja el campo vacío.',
+        service: 'Elige un servicio.',
+      },
+      subject: 'Solicitud de cotización',
+      how: '¿Prefieres WhatsApp? Se abre con tu mensaje ya escrito y tú presionas enviar allí.',
+      send: 'Enviar solicitud',
+      sending: 'Enviando…',
+      sendWhatsapp: 'Continuar en WhatsApp',
+      status: {
+        sent: 'Tu solicitud fue enviada. Te responderé al correo que escribiste.',
+        failed: 'Tu solicitud no se envió. Tus respuestas siguen aquí. Inténtalo otra vez, usa WhatsApp o escribe a',
+        whatsapp: 'Tu solicitud aún no se ha enviado. Presiona enviar en WhatsApp. Si no se abrió, usa el otro botón o escribe a',
+      },
     },
     about: {
-      eyebrow: 'Sobre mí',
       title: 'Un poco sobre mí',
       paragraphs: [
-        'Soy Sebastian, desarrollador bilingüe (inglés y español) de Marietta, Georgia. Me encanta tomar una idea y convertirla en algo real que funcione — desde el sitio web del negocio de limpieza de mi familia, hecho desde cero, hasta el juego que estoy creando en Roblox Studio.',
+        'Soy Sebastián, desarrollador bilingüe (inglés y español) de Marietta, Georgia. Me encanta tomar una idea y convertirla en algo real que funcione, desde el sitio web del negocio de limpieza de mi familia, hecho desde cero, hasta Onda, un reproductor de música para Windows, y el juego que estoy creando en Roblox Studio.',
+        'En enero de 2027 empiezo un título técnico (Associate of Applied Science) en Programación de Computadoras en Chattahoochee Technical College.',
         'Antes de meterme de lleno en la programación trabajé en recepción de hotel y en call centers, así que hablar con la gente y mantenerme organizado bajo presión me sale natural. Soy relajado y amigable, pero me tomo el trabajo en serio.',
       ],
       stats: [
         { value: '3', label: 'Idiomas que hablo' },
         { value: '2018', label: 'Armando PCs desde' },
-        { value: '2', label: 'Proyectos de los que estoy orgulloso' },
       ],
     },
     skills: {
-      eyebrow: 'Habilidades',
-      title: 'Lo que se me da bien',
-      hint: 'Pasa el cursor sobre una habilidad para ver más (o tócala en tu celular).',
+      title: 'Habilidades y herramientas',
+      hint: 'Pasa el cursor sobre una habilidad o selecciónala para ver más.',
       groups: [
         {
           title: 'Tecnología',
           skills: [
             { name: 'Desarrollo web', detail: 'Sitios web adaptables, hechos desde cero, que se ven bien en cualquier pantalla.' },
             { name: 'HTML / CSS', detail: 'Código limpio, diseños modernos y animaciones suaves como las de esta página.' },
-            { name: 'JavaScript', detail: 'Hacer páginas interactivas — y perseguir errores hasta que se rindan.' },
-            { name: 'React', detail: 'Sitios basados en componentes, rápidos y fáciles de ampliar. ¡Como este!' },
+            { name: 'JavaScript', detail: 'Hacer páginas interactivas, y perseguir errores hasta que se rindan.' },
+            { name: 'React', detail: 'Lo usé en este sitio y, con TypeScript, en el reproductor de música Onda.' },
             { name: 'Lua', detail: 'Sistemas de juego y scripts para mi juego en Roblox Studio.' },
             { name: 'Java', detail: 'Programación orientada a objetos y la lógica detrás de escena.' },
-            { name: 'Diseño UI', detail: 'Ojo perfeccionista para los detalles y mucha creatividad — interfaces que se sienten bien.' },
+            { name: 'Diseño UI', detail: 'Ojo perfeccionista para los detalles y mucha creatividad, para interfaces que se sienten bien.' },
             { name: 'Modelado 3D · Blender', detail: 'Modelos y recursos para juegos y proyectos visuales.' },
-            { name: 'Inteligencia artificial', detail: 'Conocimiento avanzado de herramientas y flujos de IA para trabajar más rápido y mejor.' },
+            { name: 'Programación con IA', detail: 'Con estas herramientas construí Onda; después probé las betas, documenté errores y decidí qué corregir.' },
           ],
         },
         {
           title: 'Todo lo demás',
           skills: [
+            { name: 'Hardware y soporte de Windows', detail: 'Armado y mejora de equipos, instalación de Windows y controladores, ajustes de BIOS y solución de problemas.' },
             { name: 'Hojas de cálculo en Excel', detail: 'Tablas dinámicas, gráficos y convertir datos desordenados en algo claro.' },
-            { name: 'Microsoft Word', detail: 'Documentos ordenados, profesionales y bien formateados.' },
             { name: 'Pensamiento analítico', detail: 'Dividir los problemas grandes en pequeños y encontrar la solución más simple.' },
-            { name: 'Bilingüe', detail: 'Español nativo, inglés fluido — y algo de portugués.' },
-            { name: 'Profesional y serio', detail: 'Fácil de trabajar conmigo, pero siempre confiable y comprometido con la calidad.' },
+            { name: 'Bilingüe', detail: 'Español nativo, inglés fluido, y algo de portugués.' },
           ],
         },
       ],
     },
     projects: {
-      eyebrow: 'Proyectos',
-      title: 'En lo que he estado trabajando',
+      title: 'Proyectos',
       visit: 'Visitar el sitio',
+      releases: 'Versiones en GitHub',
+      groups: { commercial: 'Sitios para negocios', personal: 'Proyectos personales' },
       items: [
         {
+          type: 'personal',
+          title: 'Onda Music',
+          image: { src: ondaScreenshot, width: 1280, height: 700, alt: 'Onda Music reproduciendo una canción, con su visualizador, playlists y biblioteca' },
+          status: 'Beta gratuita',
+          url: 'https://onda-music-9r6.pages.dev/',
+          releases: ONDA_RELEASES,
+          description:
+            'Un reproductor de música gratis para Windows que funciona sin internet ni cuenta. Lo construí con herramientas de programación con IA, probé cada beta y decidí qué corregir según los comentarios de quienes la probaron.',
+          highlights: [
+            'Playlists, seis visualizadores y controles separados de velocidad y tono',
+            'Corregí importaciones duplicadas y bibliotecas que desaparecían al reiniciar',
+            'Versiones beta públicas en GitHub y un sitio web bilingüe',
+          ],
+          tags: ['React', 'TypeScript', 'Tauri', 'Herramientas de IA'],
+        },
+        {
+          type: 'personal',
           title: 'Mi juego de Roblox',
           status: 'Todavía en desarrollo',
           description:
@@ -205,14 +468,16 @@ export const CONTENT = {
           tags: ['Roblox Studio', 'Lua', 'Blender', 'Java'],
         },
         {
+          type: 'commercial',
           title: 'CF Clean and Shine',
+          image: { src: cfScreenshot, width: 1280, height: 665, alt: 'Página de inicio del sitio de CF Clean and Shine' },
           status: 'En línea',
           url: CF_SITE,
           description:
-            'El negocio familiar de limpieza residencial. Construí el sitio web desde cero y me encargo de todo lo digital — las cuentas, el perfil de Google y las redes sociales.',
+            'El negocio familiar de limpieza residencial. Construí el sitio web desde cero y me encargo de todo lo digital: las cuentas, el perfil de Google y las redes sociales.',
           highlights: [
             'Diseñé y construí el sitio web desde cero',
-            'Mantengo al día el Perfil de Empresa en Google — horarios, servicios y contacto',
+            'Mantengo al día el Perfil de Empresa en Google: horarios, servicios y contacto',
             'Creo publicaciones en redes sociales para atraer nuevos clientes',
           ],
           tags: ['Desarrollo web', 'HTML / CSS', 'JavaScript', 'Marketing digital'],
@@ -220,19 +485,18 @@ export const CONTENT = {
       ],
     },
     experience: {
-      eyebrow: 'Experiencia',
-      title: 'Por dónde he pasado',
+      title: 'Formación y experiencia',
       items: [
-        { role: 'Recepcionista', place: 'Hotel', time: '6 meses', detail: 'Check-in, reservas, agendas y atención a huéspedes en inglés y español.' },
-        { role: 'Representante de call center', place: 'Servicio al cliente', time: '6 meses', detail: 'Muchas llamadas y muchos clientes contentos — soporte bilingüe y registros cuidadosos.' },
+        { role: 'Associate of Applied Science en Programación de Computadoras', place: 'Chattahoochee Technical College', time: 'Desde enero de 2027, graduación prevista en 2029', detail: 'Estudiante de nuevo ingreso.' },
         { role: 'Armado y reparación de PCs', place: 'Personal', time: '2018 – Presente', detail: 'Equipos AMD AM4/AM5 a medida, mejoras, ajustes de BIOS y solución de problemas.' },
+        { role: 'Recepcionista', place: 'Hotel', time: '6 meses', detail: 'Check-in, reservas, agendas y atención a huéspedes en inglés y español.' },
+        { role: 'Representante de call center', place: 'Servicio al cliente', time: '6 meses', detail: 'Muchas llamadas y muchos clientes contentos: soporte bilingüe y registros cuidadosos.' },
         { role: 'Mesero', place: 'Servicio al cliente', time: '', detail: 'Atención amable y trabajo en equipo en un lugar con mucho movimiento.' },
       ],
     },
     contact: {
-      eyebrow: 'Contacto',
-      title: '¿Y tú, cómo vas?',
-      text: '¿Tienes un proyecto, un trabajo o simplemente quieres charlar? Escríbeme por WhatsApp o mándame un correo — normalmente respondo rápido, en español o en inglés.',
+      title: '¿Buscas desarrollador o quieres conversar?',
+      text: 'Escríbeme por WhatsApp o mándame un correo. Normalmente respondo rápido, en español o en inglés.',
     },
     footer: { thanks: '¡Gracias por pasar!', top: 'Volver arriba' },
   },

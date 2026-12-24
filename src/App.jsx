@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import Nav from './components/Nav.jsx';
 import Stars from './components/Stars.jsx';
 import { Hero, About, Skills, Projects, Experience, Contact } from './components/Sections.jsx';
-import { CONTENT, FULL_NAME } from './data.js';
+import Services from './components/Services.jsx';
+import QuoteForm from './components/QuoteForm.jsx';
+import { CONTENT, NAME } from './data.js';
 
 function saved(key, fallback) {
   try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
@@ -15,7 +17,9 @@ function store(key, value) {
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   const [lang, setLang] = useState(() => saved('lang', navigator.language.startsWith('es') ? 'es' : 'en'));
+  const [motion, setMotion] = useState(() => saved('motion', 'on') === 'on');
   const [switching, setSwitching] = useState(false);
+  const [service, setService] = useState(''); // shared by the pricing cards and the quote form
   const t = CONTENT[lang];
 
   useEffect(() => {
@@ -25,7 +29,14 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    document.documentElement.dataset.motion = motion ? 'on' : 'off';
+    store('motion', motion ? 'on' : 'off');
+  }, [motion]);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = CONTENT[lang].meta.title;
+    document.querySelector('meta[name="description"]').content = CONTENT[lang].meta.description;
     store('lang', lang);
   }, [lang]);
 
@@ -48,19 +59,23 @@ export default function App() {
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         lang={lang}
         onToggleLang={toggleLang}
+        motion={motion}
+        onToggleMotion={() => setMotion(!motion)}
       />
       <div className={`page${switching ? ' is-switching' : ''}`}>
         <main>
           <Hero t={t.hero} />
+          <Services t={t.services} onChoose={setService} />
+          <Projects t={t.projects} />
           <About t={t.about} />
           <Skills t={t.skills} />
-          <Projects t={t.projects} />
           <Experience t={t.experience} />
+          <QuoteForm t={t.quote} lang={lang} service={service} onService={setService} />
           <Contact t={t.contact} />
         </main>
         <footer className="footer container">
-          <p>{t.footer.thanks} © {new Date().getFullYear()} {FULL_NAME}</p>
-          <a href="#top">{t.footer.top} ↑</a>
+          <p>{t.footer.thanks} © {new Date().getFullYear()} {NAME}</p>
+          <a href="#top">{t.footer.top}</a>
         </footer>
       </div>
     </>

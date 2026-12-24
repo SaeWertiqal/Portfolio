@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import Reveal from './Reveal.jsx';
-import { WhatsAppIcon, MailIcon, ArrowIcon } from './Icons.jsx';
-import { NAME, CONTACT } from '../data.js';
+import { WhatsAppIcon, MailIcon, GitHubIcon, ArrowIcon } from './Icons.jsx';
+import { NAME, CONTACT, RESUME_URL } from '../data.js';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
-function SectionHead({ eyebrow, title }) {
+export function SectionHead({ title }) {
   return (
     <Reveal className="section__head">
-      <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
     </Reveal>
   );
@@ -17,19 +16,23 @@ function SectionHead({ eyebrow, title }) {
 export function Hero({ t }) {
   return (
     <section className="hero container" id="top">
-      <Reveal as="p" className="eyebrow">
-        <span className="wave" aria-hidden="true">👋</span> {t.greeting}
-      </Reveal>
-      <Reveal as="h1" delay={100}>{NAME}</Reveal>
-      <Reveal as="p" className="hero__role" delay={200}>{t.role}</Reveal>
-      <Reveal as="p" className="hero__intro" delay={300}>{t.intro}</Reveal>
-      <Reveal delay={400}>
+      <Reveal as="p" className="hero__role"><strong>{NAME}</strong> {t.role}</Reveal>
+      <Reveal as="h1" delay={100}>{t.headline}</Reveal>
+      <Reveal as="p" className="hero__intro" delay={200}>{t.intro}</Reveal>
+      <Reveal delay={300}>
         <div className="btn-row">
-          <a className="btn btn--primary" href="#projects">{t.ctaWork} <ArrowIcon /></a>
-          <a className="btn btn--ghost" href="#contact">{t.ctaTalk}</a>
+          <a className="btn btn--primary" href="#quote">{t.ctaQuote}</a>
+          <a className="btn btn--ghost" href="#projects">{t.ctaWork}</a>
         </div>
       </Reveal>
-      <a className="scroll-cue" href="#about" aria-label={t.ctaWork}><span /></a>
+      <Reveal as="p" className="hero__hiring" delay={400}>
+        <span>{t.hiring}</span>
+        {RESUME_URL && <a href={RESUME_URL} {...external}>{t.resume}</a>}
+        <a href={CONTACT.github} {...external}>GitHub</a>
+        <a href="#experience">{t.experience}</a>
+        <a href="#skills">{t.skills}</a>
+      </Reveal>
+      <a className="scroll-cue" href="#services" aria-label={t.scroll}><span /></a>
     </section>
   );
 }
@@ -37,7 +40,7 @@ export function Hero({ t }) {
 export function About({ t }) {
   return (
     <section className="section container" id="about">
-      <SectionHead eyebrow={t.eyebrow} title={t.title} />
+      <SectionHead title={t.title} />
       {t.paragraphs.map((text, i) => (
         <Reveal as="p" key={i} className="lead" delay={i * 100}>{text}</Reveal>
       ))}
@@ -69,7 +72,7 @@ function Skill({ name, detail }) {
 export function Skills({ t }) {
   return (
     <section className="section container" id="skills">
-      <SectionHead eyebrow={t.eyebrow} title={t.title} />
+      <SectionHead title={t.title} />
       <Reveal as="p" className="hint">{t.hint}</Reveal>
       <div className="skill-groups">
         {t.groups.map((group, i) => (
@@ -85,28 +88,45 @@ export function Skills({ t }) {
   );
 }
 
+function Project({ project: p, t }) {
+  return (
+    <Reveal as="article" className={`project card${p.image ? ' project--wide' : ''}`}>
+      {p.image && <img className="project__shot" {...p.image} loading="lazy" />}
+      <div className="project__body">
+        <span className={`badge${p.url ? ' badge--live' : ''}`}>{p.status}</span>
+        <h4>{p.title}</h4>
+        <p>{p.description}</p>
+        <ul className="dot-list">
+          {p.highlights.map((h) => <li key={h}>{h}</li>)}
+        </ul>
+        <ul className="tags">
+          {p.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+        {p.url && (
+          <div className="project__links">
+            <a className="project__link" href={p.url} {...external}>{t.visit} <ArrowIcon /></a>
+            {p.releases && <a className="project__link" href={p.releases} {...external}>{t.releases} <ArrowIcon /></a>}
+          </div>
+        )}
+      </div>
+    </Reveal>
+  );
+}
+
 export function Projects({ t }) {
   return (
     <section className="section container" id="projects">
-      <SectionHead eyebrow={t.eyebrow} title={t.title} />
-      <div className="projects">
-        {t.items.map((p, i) => (
-          <Reveal as="article" key={i} className="project card" delay={i * 120}>
-            <span className={`badge${p.url ? ' badge--live' : ''}`}>{p.status}</span>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-            <ul className="project__list">
-              {p.highlights.map((h) => <li key={h}>{h}</li>)}
-            </ul>
-            <ul className="tags">
-              {p.tags.map((tag) => <li key={tag}>{tag}</li>)}
-            </ul>
-            {p.url && (
-              <a className="project__link" href={p.url} {...external}>{t.visit} <ArrowIcon /></a>
-            )}
-          </Reveal>
-        ))}
-      </div>
+      <SectionHead title={t.title} />
+      {['commercial', 'personal'].map((type) => (
+        <div key={type} className="project-group">
+          <h3 className="group-title">{t.groups[type]}</h3>
+          <div className="projects">
+            {t.items.filter((p) => p.type === type).map((p) => (
+              <Project key={p.title} project={p} t={t} />
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -114,7 +134,7 @@ export function Projects({ t }) {
 export function Experience({ t }) {
   return (
     <section className="section container" id="experience">
-      <SectionHead eyebrow={t.eyebrow} title={t.title} />
+      <SectionHead title={t.title} />
       <ol className="timeline">
         {t.items.map((e, i) => (
           <Reveal as="li" key={i} delay={i * 80}>
@@ -131,12 +151,13 @@ export function Experience({ t }) {
 export function Contact({ t }) {
   return (
     <section className="section container" id="contact">
-      <SectionHead eyebrow={t.eyebrow} title={t.title} />
+      <SectionHead title={t.title} />
       <Reveal as="p" className="lead">{t.text}</Reveal>
       <Reveal delay={100}>
         <div className="btn-row">
           <a className="btn btn--primary" href={CONTACT.whatsapp} {...external}><WhatsAppIcon /> WhatsApp</a>
           <a className="btn btn--ghost" href={CONTACT.gmail} {...external}><MailIcon /> Gmail</a>
+          <a className="btn btn--ghost" href={CONTACT.github} {...external}><GitHubIcon /> GitHub</a>
         </div>
       </Reveal>
       <Reveal as="p" className="contact__plain" delay={200}>

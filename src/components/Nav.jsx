@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { MUSIC_URL } from '../data.js';
-import { SunIcon, MoonIcon, MenuIcon } from './Icons.jsx';
+import { SunIcon, MoonIcon, MenuIcon, MotionIcon } from './Icons.jsx';
 import MusicToggle from './MusicToggle.jsx';
 
-export default function Nav({ t, theme, onToggleTheme, lang, onToggleLang }) {
+export default function Nav({ t, theme, onToggleTheme, lang, onToggleLang, motion, onToggleMotion }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -15,6 +15,7 @@ export default function Nav({ t, theme, onToggleTheme, lang, onToggleLang }) {
   }, []);
 
   const themeLabel = theme === 'dark' ? t.toLight : t.toDark;
+  const motionLabel = motion ? t.motionPause : t.motionPlay;
 
   return (
     <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
@@ -28,9 +29,14 @@ export default function Nav({ t, theme, onToggleTheme, lang, onToggleLang }) {
         </nav>
 
         <div className="nav__actions">
-          <button className="lang-btn" onClick={onToggleLang} aria-label={t.lang} title={t.lang}>
-            <span className={lang === 'en' ? 'is-active' : ''}>EN</span>
-            <span className={lang === 'es' ? 'is-active' : ''}>ES</span>
+          <button className="lang-btn" onClick={onToggleLang} title={t.lang}>
+            <span className={lang === 'en' ? 'is-active' : ''}>EN</span>{' '}
+            <span className={lang === 'es' ? 'is-active' : ''}>ES</span>{' '}
+            {/* Written in the language it switches to, so it needs its own lang. */}
+            <b className="sr-only" lang={lang === 'en' ? 'es' : 'en'}>{t.lang}</b>
+          </button>
+          <button className="icon-btn motion-btn" onClick={onToggleMotion} aria-label={motionLabel} title={motionLabel}>
+            <MotionIcon off={!motion} />
           </button>
           <MusicToggle url={MUSIC_URL} labels={t} />
           <button className="icon-btn" onClick={onToggleTheme} aria-label={themeLabel} title={themeLabel}>
